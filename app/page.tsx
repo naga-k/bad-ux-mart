@@ -24,17 +24,15 @@ export default function BadUXMart() {
   }, []);
 
   // Flaw #2: The Fake Loader
-  // Forces a 3-second delay before any action
+  // Removed artificial delay
   const secureAction = (action: () => void, message: string = 'Verifying...') => {
     if (isLoading) return;
     setIsLoading(true);
     setLoadingMessage(message);
 
-    setTimeout(() => {
-      setIsLoading(false);
-      setLoadingMessage('');
-      action();
-    }, 3000);
+    action();
+    setIsLoading(false);
+    setLoadingMessage('');
   };
 
   // Flaw #1: The Inflationary Coupon
