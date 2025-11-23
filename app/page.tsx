@@ -37,12 +37,11 @@ export default function BadUXMart() {
     }, 3000);
   };
 
-  // Flaw #1: The Inflationary Coupon
-  // "SAVE20" increases price by 20%
+  // Apply 20% discount
   const applyCoupon = () => {
     secureAction(() => {
       if (coupon === 'SAVE20') {
-        setTotal(prev => prev * 1.2);
+        setTotal(prev => prev * 0.8);
         setSystemMessage('Coupon applied successfully!');
       } else {
         setSystemMessage('Invalid coupon code.');
