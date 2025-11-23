@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 
 export default function BadUXMart() {
   const [email, setEmail] = useState('');
@@ -72,7 +73,10 @@ export default function BadUXMart() {
             <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">B</div>
             <h1 className="text-xl font-bold tracking-tight">BadUX Mart</h1>
           </div>
-          <div className="text-sm text-gray-500">Secure Checkout</div>
+          <div className="flex items-center gap-4">
+            <Link href="/auto" className="text-sm text-blue-600 hover:underline">Auto</Link>
+            <div className="text-sm text-gray-500">Secure Checkout</div>
+          </div>
         </div>
       </header>
 
