@@ -1,66 +1,40 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 export default function BadUXMart() {
   const [email, setEmail] = useState('');
   const [coupon, setCoupon] = useState('');
   const [total, setTotal] = useState(99.99);
-  const [isLoading, setIsLoading] = useState(false);
-  const [loadingMessage, setLoadingMessage] = useState('');
   const [systemMessage, setSystemMessage] = useState('');
 
-  // Flaw #3: The Reset Trap
-  // Automatically clears session every 15 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setEmail('');
-      setCoupon('');
-      setSystemMessage('Refreshing session for security...');
-      setTimeout(() => setSystemMessage(''), 3000);
-    }, 15000);
 
-    return () => clearInterval(interval);
-  }, []);
-
-  // Flaw #2: The Fake Loader
-  // Forces a 3-second delay before any action
-  const secureAction = (action: () => void, message: string = 'Verifying...') => {
-    if (isLoading) return;
-    setIsLoading(true);
-    setLoadingMessage(message);
-
-    setTimeout(() => {
-      setIsLoading(false);
-      setLoadingMessage('');
-      action();
-    }, 3000);
+  const secureAction = (action: () => void) => {
+    action();
   };
 
-  // Flaw #1: The Inflationary Coupon
-  // "SAVE20" increases price by 20%
+  // Fixed: Coupon now discounts price by 20%
   const applyCoupon = () => {
     secureAction(() => {
       if (coupon === 'SAVE20') {
-        setTotal(prev => prev * 1.2);
+        setTotal(prev => prev * 0.8);
         setSystemMessage('Coupon applied successfully!');
       } else {
         setSystemMessage('Invalid coupon code.');
       }
       setTimeout(() => setSystemMessage(''), 3000);
-    }, 'Validating Coupon...');
+    });
   };
 
   const handlePayment = () => {
     secureAction(() => {
       alert(`Payment of $${total.toFixed(2)} processed for ${email}`);
-    }, 'Processing Secure Payment...');
+    });
   };
 
-  // Flaw #4: The Shouting UI
-  // Forces email to uppercase
+  // Fixed: Email input no longer forced to uppercase
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setEmail(e.target.value.toUpperCase());
+    setEmail(e.target.value);
   };
 
   return (
@@ -93,16 +67,6 @@ export default function BadUXMart() {
 
           <div className="p-6 space-y-6 relative">
 
-            {/* Loading Overlay */}
-            {isLoading && (
-              <div className="absolute inset-0 bg-white/80 backdrop-blur-sm z-20 flex flex-col items-center justify-center text-blue-600">
-                <svg className="animate-spin h-10 w-10 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                <span className="font-semibold animate-pulse">{loadingMessage}</span>
-              </div>
-            )}
 
             {/* System Messages */}
             {systemMessage && (
@@ -155,7 +119,6 @@ export default function BadUXMart() {
                 />
                 <button
                   onClick={applyCoupon}
-                  disabled={isLoading}
                   className="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors disabled:opacity-50"
                 >
                   Apply
@@ -172,7 +135,6 @@ export default function BadUXMart() {
 
               <button
                 onClick={handlePayment}
-                disabled={isLoading}
                 className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg shadow-lg hover:bg-blue-700 transform transition hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-blue-300 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 Pay Now
@@ -196,9 +158,8 @@ export default function BadUXMart() {
         <div className="mt-2 space-x-4">
           <a href="#" className="hover:text-gray-900 underline">Privacy Policy</a>
           <a href="#" className="hover:text-gray-900 underline">Terms of Service</a>
-          {/* Flaw #5: The Mystery Link */}
           <a
-            href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+            href="mailto:support@baduxmart.com"
             className="hover:text-gray-900 underline"
           >
             Contact Support
